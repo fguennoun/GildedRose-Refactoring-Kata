@@ -1,30 +1,30 @@
-# Gilded Rose starting position in Java
+# Gilded Rose Kata - Modern Java Refactoring
 
-## Run the TextTest Fixture from Command-Line
+This project is a refactored version of the classic Gilded Rose kata, using the latest features of Java (Java 17+). The refactoring introduces a type-safe, maintainable, and testable design.
 
+## Key Refactoring Points
+
+- **Sealed interfaces and final classes**: The item update logic is split into a sealed interface (`ItemType`) and a set of final classes, one per item type (see `StandardItem`, `AgedBrie`, `Sulfuras`, `BackstagePass`, `ConjuredItem`).
+- **Pattern matching and modern switch**: The item type is determined using a modern switch expression with pattern matching.
+- **Encapsulation**: The original `Item` class is left unchanged, but all business logic uses its public getters and setters.
+- **Separation of concerns**: Each item type encapsulates its own update rules, making the code easier to extend and maintain.
+- **Support for Conjured items**: Conjured items degrade in quality twice as fast as standard items.
+- **Immutable design where possible**: The new architecture favors immutability and clear responsibilities.
+
+## Unit Testing & Coverage
+
+- Comprehensive unit tests are provided in [`GildedRoseTest.java`](src/test/java/com/gildedrose/GildedRoseTest.java), covering all item types and business rules (standard, Aged Brie, Sulfuras, Backstage passes, Conjured, and edge cases).
+- The test suite ensures a code coverage well above 80%.
+- To run the tests:
+
+```sh
+./mvnw clean test
 ```
-./gradlew -q text
+
+## Running the Application
+
+You can run the TextTest fixture to see the system in action:
+
+```sh
+./mvnw exec:java
 ```
-
-### Specify Number of Days
-
-For e.g. 10 days:
-
-```
-./gradlew -q text --args 10
-```
-
-You should make sure the gradle commands shown above work when you execute them in a terminal before trying to use TextTest (see below).
-
-
-## Run the TextTest approval test that comes with this project
-
-There are instructions in the [TextTest Readme](../texttests/README.md) for setting up TextTest. What's unusual for the Java version is there are two executables listed in [config.gr](../texttests/config.gr) for Java. The first uses Gradle wrapped in a python script. Uncomment these lines to use it:
-
-    executable:${TEXTTEST_HOME}/Java/texttest_rig.py
-    interpreter:python
-
-The other relies on your CLASSPATH being set correctly in [environment.gr](../texttests/environment.gr). Uncomment these lines to use it instead:
-
-    executable:com.gildedrose.TexttestFixture
-    interpreter:java
